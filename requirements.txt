@@ -1,0 +1,11 @@
+langgraph>=1.2.0
+langchain>=1.4.0
+langchain-core>=1.7.0
+langchain-google-genai>=3.0
+langchain-mcp-adapters>=0.3.0
+mcp<2
+crewai>=1.15.0
+langsmith>=0.3.0
+python-dotenv>=1.0
+pytest>=8.0
+jupyter>=1.0.0

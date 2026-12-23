@@ -1,0 +1,40 @@
+{
+  "project": "practice-002-mas",
+  "backend": "langsmith",
+  "langgraph": {
+    "run_id": "25f90e87-5b33-4ec5-a3ce-e7b128c550e5",
+    "url": "https://smith.langchain.com/o/5d556bf4-248c-47cd-a9b8-ec4992bf5335/projects/p/7ec68ace-5f3a-4a7d-a023-56b8e3b690f1/r/25f90e87-5b33-4ec5-a3ce-e7b128c550e5?poll=true",
+    "root": "langgraph-recheck",
+    "status": "success",
+    "child_spans": 20,
+    "spans": [
+      "input_guardrail",
+      "route",
+      "tool_guardrail",
+      "mcp_tool",
+      "handoff",
+      "route",
+      "hitl_pause",
+      "hitl",
+      "mcp_tool:process_refund",
+      "output_guardrail",
+      "final"
+    ]
+  },
+  "crewai": {
+    "run_id": "5412230d-31b5-4869-b75a-fd6aad45b54b",
+    "url": "https://smith.langchain.com/o/5d556bf4-248c-47cd-a9b8-ec4992bf5335/projects/p/7ec68ace-5f3a-4a7d-a023-56b8e3b690f1/r/5412230d-31b5-4869-b75a-fd6aad45b54b?poll=true",
+    "root": "crewai-recheck",
+    "status": "success",
+    "child_spans": 7,
+    "spans": [
+      "input_guardrail",
+      "crew_built",
+      "crew_result",
+      "hitl",
+      "tool_guardrail",
+      "mcp_tool:process_refund",
+      "output_guardrail"
+    ]
+  }
+}

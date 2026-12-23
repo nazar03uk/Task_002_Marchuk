@@ -1,0 +1,148 @@
+{
+  "run": "langgraph-deny",
+  "backend": "local-json",
+  "duration_sec": 30.237,
+  "tokens": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0
+  },
+  "spans": [
+    {
+      "name": "input_guardrail",
+      "ts": 0.056,
+      "allowed": true,
+      "detail": "ok"
+    },
+    {
+      "name": "route",
+      "ts": 0.057,
+      "source": "triage",
+      "target": "orders"
+    },
+    {
+      "name": "tool_guardrail",
+      "ts": 0.061,
+      "agent": "orders",
+      "tool": "check_order_status",
+      "allowed": true,
+      "detail": "OK"
+    },
+    {
+      "name": "mcp_tool",
+      "ts": 5.857,
+      "agent": "orders",
+      "tool": "check_order_status",
+      "args": {
+        "order_id": "ORD-12345"
+      },
+      "result": "{\n  \"order_id\": \"ORD-12345\",\n  \"status\": \"shipped\",\n  \"delayed\": true,\n  \"delay_reason\": \"Затримка на сортувальному хабі перевізника\",\n  \"total\": 1500.0,\n  \"currency\": \"UAH\",\n  \"tracking\": \"UA123\",\n  \"promised_date\": \"2026-03-18\",\n  \"items\": [\n    \"Навушники\",\n    \"Чохол\"\n  ]\n}"
+    },
+    {
+      "name": "handoff",
+      "ts": 5.857,
+      "source": "orders",
+      "target": "triage"
+    },
+    {
+      "name": "route",
+      "ts": 5.858,
+      "source": "triage",
+      "target": "billing",
+      "reason": "refund_after_order_check"
+    },
+    {
+      "name": "tool_guardrail",
+      "ts": 5.86,
+      "agent": "billing",
+      "tool": "check_order_status",
+      "allowed": true,
+      "detail": "OK"
+    },
+    {
+      "name": "mcp_tool",
+      "ts": 12.197,
+      "agent": "billing",
+      "tool": "check_order_status",
+      "args": {
+        "order_id": "ORD-12345"
+      },
+      "result": "{\n  \"order_id\": \"ORD-12345\",\n  \"status\": \"shipped\",\n  \"delayed\": true,\n  \"delay_reason\": \"Затримка на сортувальному хабі перевізника\",\n  \"total\": 1500.0,\n  \"currency\": \"UAH\",\n  \"tracking\": \"UA123\",\n  \"promised_date\": \"2026-03-18\",\n  \"items\": [\n    \"Навушники\",\n    \"Чохол\"\n  ]\n}"
+    },
+    {
+      "name": "tool_guardrail",
+      "ts": 12.219,
+      "agent": "billing",
+      "tool": "check_payment",
+      "allowed": true,
+      "detail": "OK"
+    },
+    {
+      "name": "mcp_tool",
+      "ts": 18.338,
+      "agent": "billing",
+      "tool": "check_payment",
+      "args": {
+        "payment_id": "PAY-12345"
+      },
+      "result": "{\n  \"payment_id\": \"PAY-12345\",\n  \"order_id\": \"ORD-12345\",\n  \"status\": \"completed\",\n  \"amount\": 1500.0,\n  \"currency\": \"UAH\",\n  \"method\": \"Visa *4242\"\n}"
+    },
+    {
+      "name": "hitl_pause",
+      "ts": 18.342,
+      "waiting": true
+    },
+    {
+      "name": "tool_guardrail",
+      "ts": 18.345,
+      "agent": "billing",
+      "tool": "check_order_status",
+      "allowed": true,
+      "detail": "OK"
+    },
+    {
+      "name": "mcp_tool",
+      "ts": 24.895,
+      "agent": "billing",
+      "tool": "check_order_status",
+      "args": {
+        "order_id": "ORD-12345"
+      },
+      "result": "{\n  \"order_id\": \"ORD-12345\",\n  \"status\": \"shipped\",\n  \"delayed\": true,\n  \"delay_reason\": \"Затримка на сортувальному хабі перевізника\",\n  \"total\": 1500.0,\n  \"currency\": \"UAH\",\n  \"tracking\": \"UA123\",\n  \"promised_date\": \"2026-03-18\",\n  \"items\": [\n    \"Навушники\",\n    \"Чохол\"\n  ]\n}"
+    },
+    {
+      "name": "tool_guardrail",
+      "ts": 24.919,
+      "agent": "billing",
+      "tool": "check_payment",
+      "allowed": true,
+      "detail": "OK"
+    },
+    {
+      "name": "mcp_tool",
+      "ts": 30.233,
+      "agent": "billing",
+      "tool": "check_payment",
+      "args": {
+        "payment_id": "PAY-12345"
+      },
+      "result": "{\n  \"payment_id\": \"PAY-12345\",\n  \"order_id\": \"ORD-12345\",\n  \"status\": \"completed\",\n  \"amount\": 1500.0,\n  \"currency\": \"UAH\",\n  \"method\": \"Visa *4242\"\n}"
+    },
+    {
+      "name": "hitl",
+      "ts": 30.234,
+      "action": "process_refund",
+      "approved": false
+    },
+    {
+      "name": "output_guardrail",
+      "ts": 30.235,
+      "chars": 56
+    },
+    {
+      "name": "final",
+      "ts": 30.236,
+      "answer": "Повернення не виконано: оператор не підтвердив операцію."
+    }
+  ]
+}

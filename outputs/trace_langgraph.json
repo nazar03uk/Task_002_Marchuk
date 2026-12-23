@@ -1,0 +1,172 @@
+{
+  "run": "langgraph-recheck",
+  "backend": "langsmith",
+  "duration_sec": 26.833,
+  "tokens": {
+    "input_tokens": 513,
+    "output_tokens": 75,
+    "total_tokens": 588
+  },
+  "spans": [
+    {
+      "name": "input_guardrail",
+      "ts": 1.549,
+      "allowed": true,
+      "detail": "ok"
+    },
+    {
+      "name": "route",
+      "ts": 2.023,
+      "source": "triage",
+      "target": "orders"
+    },
+    {
+      "name": "tool_guardrail",
+      "ts": 2.482,
+      "agent": "orders",
+      "tool": "check_order_status",
+      "allowed": true,
+      "detail": "OK"
+    },
+    {
+      "name": "mcp_tool",
+      "ts": 4.66,
+      "agent": "orders",
+      "tool": "check_order_status",
+      "args": {
+        "order_id": "ORD-12345"
+      },
+      "result": "{\n  \"order_id\": \"ORD-12345\",\n  \"status\": \"shipped\",\n  \"delayed\": true,\n  \"delay_reason\": \"Затримка на сортувальному хабі перевізника\",\n  \"total\": 1500.0,\n  \"currency\": \"UAH\",\n  \"tracking\": \"UA123\",\n  \"promised_date\": \"2026-03-18\",\n  \"items\": [\n    \"Навушники\",\n    \"Чохол\"\n  ]\n}"
+    },
+    {
+      "name": "handoff",
+      "ts": 5.107,
+      "source": "orders",
+      "target": "triage"
+    },
+    {
+      "name": "route",
+      "ts": 5.551,
+      "source": "triage",
+      "target": "billing",
+      "reason": "refund_after_order_check"
+    },
+    {
+      "name": "tool_guardrail",
+      "ts": 5.984,
+      "agent": "billing",
+      "tool": "check_order_status",
+      "allowed": true,
+      "detail": "OK"
+    },
+    {
+      "name": "mcp_tool",
+      "ts": 8.223,
+      "agent": "billing",
+      "tool": "check_order_status",
+      "args": {
+        "order_id": "ORD-12345"
+      },
+      "result": "{\n  \"order_id\": \"ORD-12345\",\n  \"status\": \"shipped\",\n  \"delayed\": true,\n  \"delay_reason\": \"Затримка на сортувальному хабі перевізника\",\n  \"total\": 1500.0,\n  \"currency\": \"UAH\",\n  \"tracking\": \"UA123\",\n  \"promised_date\": \"2026-03-18\",\n  \"items\": [\n    \"Навушники\",\n    \"Чохол\"\n  ]\n}"
+    },
+    {
+      "name": "tool_guardrail",
+      "ts": 8.648,
+      "agent": "billing",
+      "tool": "check_payment",
+      "allowed": true,
+      "detail": "OK"
+    },
+    {
+      "name": "mcp_tool",
+      "ts": 10.814,
+      "agent": "billing",
+      "tool": "check_payment",
+      "args": {
+        "payment_id": "PAY-12345"
+      },
+      "result": "{\n  \"payment_id\": \"PAY-12345\",\n  \"order_id\": \"ORD-12345\",\n  \"status\": \"completed\",\n  \"amount\": 1500.0,\n  \"currency\": \"UAH\",\n  \"method\": \"Visa *4242\"\n}"
+    },
+    {
+      "name": "hitl_pause",
+      "ts": 11.255,
+      "waiting": true
+    },
+    {
+      "name": "tool_guardrail",
+      "ts": 11.692,
+      "agent": "billing",
+      "tool": "check_order_status",
+      "allowed": true,
+      "detail": "OK"
+    },
+    {
+      "name": "mcp_tool",
+      "ts": 13.821,
+      "agent": "billing",
+      "tool": "check_order_status",
+      "args": {
+        "order_id": "ORD-12345"
+      },
+      "result": "{\n  \"order_id\": \"ORD-12345\",\n  \"status\": \"shipped\",\n  \"delayed\": true,\n  \"delay_reason\": \"Затримка на сортувальному хабі перевізника\",\n  \"total\": 1500.0,\n  \"currency\": \"UAH\",\n  \"tracking\": \"UA123\",\n  \"promised_date\": \"2026-03-18\",\n  \"items\": [\n    \"Навушники\",\n    \"Чохол\"\n  ]\n}"
+    },
+    {
+      "name": "tool_guardrail",
+      "ts": 14.281,
+      "agent": "billing",
+      "tool": "check_payment",
+      "allowed": true,
+      "detail": "OK"
+    },
+    {
+      "name": "mcp_tool",
+      "ts": 16.493,
+      "agent": "billing",
+      "tool": "check_payment",
+      "args": {
+        "payment_id": "PAY-12345"
+      },
+      "result": "{\n  \"payment_id\": \"PAY-12345\",\n  \"order_id\": \"ORD-12345\",\n  \"status\": \"completed\",\n  \"amount\": 1500.0,\n  \"currency\": \"UAH\",\n  \"method\": \"Visa *4242\"\n}"
+    },
+    {
+      "name": "hitl",
+      "ts": 16.941,
+      "action": "process_refund",
+      "approved": true
+    },
+    {
+      "name": "tool_guardrail",
+      "ts": 17.372,
+      "agent": "billing",
+      "tool": "process_refund",
+      "allowed": true,
+      "detail": "OK"
+    },
+    {
+      "name": "mcp_tool",
+      "ts": 19.612,
+      "agent": "billing",
+      "tool": "process_refund",
+      "args": {
+        "order_id": "ORD-12345",
+        "reason": "Замовлення не прийшло вчасно"
+      },
+      "result": "{\n  \"refund_id\": \"REF-ORD-12345\",\n  \"order_id\": \"ORD-12345\",\n  \"amount\": 1500.0,\n  \"currency\": \"UAH\",\n  \"reason\": \"Замовлення не прийшло вчасно\",\n  \"status\": \"processed\",\n  \"estimated_days\": 3\n}"
+    },
+    {
+      "name": "output_guardrail",
+      "ts": 23.069,
+      "chars": 182
+    },
+    {
+      "name": "final",
+      "ts": 23.504,
+      "answer": "Ваше замовлення ORD-12345 затрималося на сортувальному хабі перевізника. \n\nПовернення коштів на суму 1500.0 UAH вже опрацьовано (REF-ORD-12345). Очікуйте зарахування протягом 3 днів."
+    }
+  ],
+  "langsmith": {
+    "run_id": "25f90e87-5b33-4ec5-a3ce-e7b128c550e5",
+    "url": "https://smith.langchain.com/o/5d556bf4-248c-47cd-a9b8-ec4992bf5335/projects/p/7ec68ace-5f3a-4a7d-a023-56b8e3b690f1/r/25f90e87-5b33-4ec5-a3ce-e7b128c550e5?poll=true",
+    "project": "practice-002-mas"
+  }
+}

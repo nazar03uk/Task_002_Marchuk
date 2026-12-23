@@ -1,0 +1,70 @@
+{
+  "run": "crewai-recheck",
+  "backend": "langsmith",
+  "duration_sec": 22.262,
+  "tokens": {
+    "input_tokens": 11224,
+    "output_tokens": 3000,
+    "total_tokens": 14224
+  },
+  "spans": [
+    {
+      "name": "input_guardrail",
+      "ts": 0.438,
+      "allowed": true,
+      "detail": "ok"
+    },
+    {
+      "name": "crew_built",
+      "ts": 1.312,
+      "agents": [
+        "triage",
+        "orders",
+        "billing",
+        "tech"
+      ],
+      "process": "hierarchical"
+    },
+    {
+      "name": "crew_result",
+      "ts": 15.182,
+      "answer": "Замовлення ORD-12345 затрималося в дорозі через затримку на сортувальному хабі перевізника. Звернення успішно делеговано до Orders Specialist для обробки. Підготовлено обґрунтування для повернення коштів через порушення термінів доставки, яке передано на підтвердження відповідному оператору."
+    },
+    {
+      "name": "hitl",
+      "ts": 15.676,
+      "action": "process_refund",
+      "approved": true,
+      "order_id": "ORD-12345"
+    },
+    {
+      "name": "tool_guardrail",
+      "ts": 16.116,
+      "agent": "billing",
+      "tool": "process_refund",
+      "allowed": true,
+      "detail": "OK"
+    },
+    {
+      "name": "mcp_tool",
+      "ts": 18.335,
+      "agent": "billing",
+      "tool": "process_refund",
+      "args": {
+        "order_id": "ORD-12345",
+        "reason": "Замовлення не прийшло вчасно"
+      },
+      "result": "{\n  \"refund_id\": \"REF-ORD-12345\",\n  \"order_id\": \"ORD-12345\",\n  \"amount\": 1500.0,\n  \"currency\": \"UAH\",\n  \"reason\": \"Замовлення не прийшло вчасно\",\n  \"status\": \"processed\",\n  \"estimated_days\": 3\n}"
+    },
+    {
+      "name": "output_guardrail",
+      "ts": 18.789,
+      "chars": 487
+    }
+  ],
+  "langsmith": {
+    "run_id": "5412230d-31b5-4869-b75a-fd6aad45b54b",
+    "url": "https://smith.langchain.com/o/5d556bf4-248c-47cd-a9b8-ec4992bf5335/projects/p/7ec68ace-5f3a-4a7d-a023-56b8e3b690f1/r/5412230d-31b5-4869-b75a-fd6aad45b54b?poll=true",
+    "project": "practice-002-mas"
+  }
+}

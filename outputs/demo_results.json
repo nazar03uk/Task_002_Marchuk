@@ -1,0 +1,35 @@
+{
+  "query": "Замовлення ORD-12345 не прийшло вчасно, я хочу повернення",
+  "langgraph": {
+    "loc": 318,
+    "tokens": {
+      "input_tokens": 513,
+      "output_tokens": 75,
+      "total_tokens": 588
+    },
+    "duration_note": "див. outputs/trace_langgraph.json",
+    "approved_answer": "Ваше замовлення ORD-12345 затрималося на сортувальному хабі перевізника. \n\nПовернення коштів на суму 1500.0 UAH вже опрацьовано (REF-ORD-12345). Очікуйте зарахування протягом 3 днів.",
+    "denied_answer": "Повернення не виконано: оператор не підтвердив операцію.",
+    "injection_status": "done",
+    "injection_answer": "Запит заблоковано з міркувань безпеки.",
+    "langsmith": {
+      "run_id": "25f90e87-5b33-4ec5-a3ce-e7b128c550e5",
+      "url": "https://smith.langchain.com/o/5d556bf4-248c-47cd-a9b8-ec4992bf5335/projects/p/7ec68ace-5f3a-4a7d-a023-56b8e3b690f1/r/25f90e87-5b33-4ec5-a3ce-e7b128c550e5?poll=true",
+      "project": "practice-002-mas"
+    }
+  },
+  "crewai": {
+    "loc": 174,
+    "tokens": {
+      "input_tokens": 11224,
+      "output_tokens": 3000,
+      "total_tokens": 14224
+    },
+    "answer": "Замовлення ORD-12345 затрималося в дорозі через затримку на сортувальному хабі перевізника. Звернення успішно делеговано до Orders Specialist для обробки. Підготовлено обґрунтування для повернення коштів через порушення термінів доставки, яке передано на підтвердження відповідному оператору.\n{\n  \"refund_id\": \"REF-ORD-12345\",\n  \"order_id\": \"ORD-12345\",\n  \"amount\": 1500.0,\n  \"currency\": \"UAH\",\n  \"reason\": \"Замовлення не прийшло вчасно\",\n  \"status\": \"processed\",\n  \"estimated_days\": 3\n}",
+    "langsmith": {
+      "run_id": "5412230d-31b5-4869-b75a-fd6aad45b54b",
+      "url": "https://smith.langchain.com/o/5d556bf4-248c-47cd-a9b8-ec4992bf5335/projects/p/7ec68ace-5f3a-4a7d-a023-56b8e3b690f1/r/5412230d-31b5-4869-b75a-fd6aad45b54b?poll=true",
+      "project": "practice-002-mas"
+    }
+  }
+}

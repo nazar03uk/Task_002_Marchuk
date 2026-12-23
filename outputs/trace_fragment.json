@@ -1,0 +1,18 @@
+{
+  "source": "outputs/langsmith_fragment.json",
+  "backend": "langsmith",
+  "project": "practice-002-mas",
+  "langgraph_run": "25f90e87-5b33-4ec5-a3ce-e7b128c550e5",
+  "crewai_run": "5412230d-31b5-4869-b75a-fd6aad45b54b",
+  "spans": [
+    {"name": "input_guardrail", "allowed": true},
+    {"name": "route", "source": "triage", "target": "orders"},
+    {"name": "mcp_tool", "agent": "orders", "tool": "check_order_status", "order_id": "ORD-12345"},
+    {"name": "handoff", "source": "orders", "target": "triage"},
+    {"name": "route", "source": "triage", "target": "billing", "reason": "refund_after_order_check"},
+    {"name": "hitl_pause", "waiting": true},
+    {"name": "hitl", "action": "process_refund", "approved": true},
+    {"name": "mcp_tool", "agent": "billing", "tool": "process_refund", "refund_id": "REF-ORD-12345"},
+    {"name": "output_guardrail"}
+  ]
+}
